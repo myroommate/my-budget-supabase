@@ -22,18 +22,19 @@ npm run lint    # ESLint (eslint-config-next core-web-vitals + typescript)
 
 - **Next.js 16 / React 19 최신 버전**이다. 학습 데이터와 API가 다를 수 있으니, 코드를 쓰기 전에 `node_modules/next/dist/docs/`의 관련 문서를 먼저 확인한다 (AGENTS.md 참고).
 - `next.config.ts`에서 `cacheComponents`와 `partialPrefetching`을 켜 두었다. 그래서 서버 렌더링 중에 현재 시각이나 기기 시계를 읽으면 안 된다. 날짜에 의존하는 값은 클라이언트 `useEffect`에서 채운다 (`budget.tsx`에서 `month`/`date`를 `null`·빈 값으로 시작하는 이유).
-- Tailwind CSS v4는 PostCSS가 아니라 `@tailwindcss/turbopack` 로더로 처리한다 (`next.config.ts`의 `turbopack.rules`). 커스텀 색·글꼴·애니메이션은 `src/app/globals.css`의 `@theme inline`에, 재사용 클래스(`.card`, `.field`, `.input`, `.navbtn`)는 `@layer components`에 정의한다.
-- Tailwind가 클래스를 찾을 수 있도록 동적 클래스는 완성된 문자열로 쓴다 (예: `budget.tsx`의 `CAT_STYLE`).
-- Git 저장소 루트가 이 폴더가 아니라 사용자 홈 폴더(`C:/Users/student`)로 잡혀 있다. git 명령을 쓸 때 범위에 주의한다.
+- Tailwind CSS v4는 PostCSS가 아니라 `@tailwindcss/turbopack` 로더로 처리한다 (`next.config.ts`의 `turbopack.rules`). 커스텀 색·글꼴·애니메이션은 `src/app/globals.css`의 `@theme inline`에, 재사용 클래스(`.card`, `.card-head`, `.field`, `.input`, `.navbtn` 등)는 `@layer components`에 정의한다.
+- Tailwind가 클래스를 찾을 수 있도록 동적 클래스는 완성된 문자열로 쓴다 (예: `budget.tsx`의 수입/지출 버튼 스타일).
+- 이 폴더에 별도 Git 저장소가 있다 (`main` = 파스텔 '꿀꿀 가계부', `dragon` = 시안 '용의 장부'). 바깥 홈 폴더(`C:/Users/student`)에도 저장소가 있으니 이 폴더 밖에서 git 명령을 쓰지 않는다.
+- 디자인 토큰의 출처는 `design/dragon_s_ledger_design_system.md`이고, 시안 원본은 `design/dragon_s_ledger/`에 있다. 화면 이미지는 `public/dragon/`에 WebP로 줄여 두었다.
 
 ## 구조
 
 단일 페이지 가계부 앱이다. 백엔드 서버 코드 없이 브라우저에서 Supabase에 직접 접속한다.
 
 - `src/app/page.tsx` — 서버 컴포넌트. Supabase origin에 `preconnect`만 하고 `<Budget />`을 렌더링한다.
-- `src/app/budget.tsx` — `"use client"` 컴포넌트로 앱의 거의 모든 로직이 여기 있다. 월 단위로 `transactions`를 조회(`date` 범위 + 정렬)하고, 추가·삭제하며, 요약과 분류별 지출 합계를 `useMemo`로 계산한다. 분류 목록(`CATEGORIES`)과 분류별 이모지·색(`CAT_STYLE`)도 여기서 정의한다.
+- `src/app/budget.tsx` — `"use client"` 컴포넌트로 앱의 거의 모든 로직이 여기 있다. 월 단위로 `transactions`를 조회(`date` 범위 + 정렬)하고, 추가·삭제하며, 요약과 분류별 지출 합계를 `useMemo`로 계산한다. 분류 목록(`CATEGORIES`)과 분류별 Material Symbols 아이콘(`CAT_ICON`)도 여기서 정의한다. 삭제 확인은 `<dialog>`로 한다.
 - `src/lib/supabase.ts` — 공유 Supabase 클라이언트와 `Transaction` 타입. 환경 변수가 없으면 import 시점에 에러를 던진다.
-- `src/app/layout.tsx` — 글꼴 설정 (`Jua` → `--font-jua`/`font-cute`, 로컬 Paperlogy → `--font-paperlogy`/`font-paper`).
+- `src/app/layout.tsx` — 글꼴 설정 (Noto Serif KR → `font-display`, Noto Sans KR → `font-sans`, Source Code Pro → `font-mono`). Material Symbols 아이콘은 쓰는 이름만 `ICONS`에 적어 받으므로, 새 아이콘을 쓰면 여기에 알파벳 순으로 추가한다.
 
 ## Supabase / 데이터
 

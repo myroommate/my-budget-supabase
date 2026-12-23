@@ -1,55 +1,161 @@
 @import "tailwindcss";
 
-/* 아기자기한 파스텔 테마 (밝은 화면 전용) */
+/* '용의 장부' 실사풍 판타지 테마 (어두운 화면 전용)
+   토큰 출처: design/dragon_s_ledger_design_system.md */
 :root {
-  --background: #fff6fa;
-  --foreground: #4a3b52;
-  color-scheme: light;
+  --background: #0b0f0c;
+  --foreground: #e0e3de;
+  color-scheme: dark;
 }
 
 @theme inline {
+  /* 색 — 금(primary)은 주요 동작, 에메랄드(secondary)는 수입, 진홍(tertiary)은 지출 전용 */
+  --color-primary: #f2be62;
+  --color-on-primary: #422c00;
+  --color-primary-container: #d4a34a;
+  --color-secondary: #71dba2;
+  --color-secondary-container: #006c44;
+  --color-on-secondary-container: #c0ffd7;
+  --color-tertiary: #ff8a7b;
+  --color-tertiary-container: #ae2f26;
+  --color-on-tertiary-container: #ffedea;
+  --color-error: #ffb4ab;
+  --color-error-container: #93000a;
+  --color-on-error-container: #ffdad6;
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-plum: #5b4766;
-  --color-plum-soft: #9a86a4;
-  --font-cute: var(--font-jua), "Malgun Gothic", system-ui, sans-serif;
-  --font-paper: var(--font-paperlogy), "Malgun Gothic", system-ui, sans-serif;
+  --color-surface: #101411;
+  --color-surface-bright: #363a37;
+  --color-surface-container-lowest: #0b0f0c;
+  --color-surface-container-low: #161a17;
+  --color-surface-container: #1d211d;
+  --color-surface-container-high: #272b28;
+  --color-surface-container-highest: #323632;
+  --color-on-surface: var(--foreground);
+  --color-surface-variant: #382f22;
+  --color-on-surface-variant: #d3c4b2;
+  --color-outline: #9b8f7e;
+  --color-outline-variant: #4f4537;
+  --color-scrim: #000000;
 
-  --animate-wiggle: wiggle 2.8s ease-in-out infinite;
-  @keyframes wiggle {
-    0%, 70%, 100% { transform: rotate(0deg); }
-    76% { transform: rotate(-10deg); }
-    82% { transform: rotate(9deg); }
-    88% { transform: rotate(-5deg); }
-    94% { transform: rotate(3deg); }
+  /* 글꼴 — 제목은 명조, 본문·금액은 고딕, 날짜·배지는 고정폭 */
+  --font-display: var(--font-noto-serif-kr), "Batang", serif;
+  --font-sans: var(--font-noto-sans-kr), "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: var(--font-source-code-pro), ui-monospace, monospace;
+
+  /* 글자 크기 (크기 / 줄 높이 / 자간 / 굵기) */
+  --text-display-lg: 36px;
+  --text-display-lg--line-height: 44px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 700;
+  --text-display-lg-mobile: 28px;
+  --text-display-lg-mobile--line-height: 36px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 700;
+  --text-headline-md: 20px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--font-weight: 700;
+  --text-title-lg: 18px;
+  --text-title-lg--line-height: 26px;
+  --text-title-lg--font-weight: 700;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--font-weight: 600;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 21px;
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 18px;
+  --text-body-sm--letter-spacing: 0.1px;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 600;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.2px;
+  --text-label-md--font-weight: 600;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.2px;
+  --text-label-sm--font-weight: 500;
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 18px;
+  --text-mono-md--font-weight: 500;
+
+  /* 여백 — 4px / 8px 단위 */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 16px;
+
+  /* 상태 변화 120ms */
+  --ease-state: ease-out;
+
+  --animate-ember: ember-pulse 4.5s ease-in-out infinite;
+  @keyframes ember-pulse {
+    0%, 100% { box-shadow: 0 0 18px rgba(242, 190, 98, 0.18); }
+    50% { box-shadow: 0 0 28px rgba(242, 190, 98, 0.34); }
   }
 }
 
 body {
   background-color: var(--background);
-  /* 분홍·하늘 물방울 무늬 */
-  background-image:
-    radial-gradient(#ffd3e4 1.6px, transparent 1.6px),
-    radial-gradient(#d4ebff 1.6px, transparent 1.6px);
-  background-size: 30px 30px;
-  background-position: 0 0, 15px 15px;
   color: var(--foreground);
-  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
 
+::selection {
+  background: #f2be62;
+  color: #422c00;
+}
+
+/* Material Symbols 아이콘: 글꼴이 늦게 와도 아이콘 이름 글자가 튀어나오지 않게 1em 상자에 가둔다 */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  letter-spacing: normal;
+  text-transform: none;
+  -webkit-font-feature-settings: "liga";
+  font-feature-settings: "liga";
+}
+
 @layer components {
+  /* 가죽 장부 카드: 어두운 가죽 면 + 청동 실선 테두리 */
   .card {
-    @apply rounded-[28px] bg-white/95 p-5 ring-2 ring-pink-100 shadow-[0_6px_0_#f8d7e5] sm:p-6;
+    @apply rounded-2xl border border-outline-variant bg-surface-container p-gutter-lg shadow-2xl sm:p-gutter-xl;
+  }
+  /* 카드 머리: 제목과 아래 구분선 */
+  .card-head {
+    @apply mb-gutter-lg flex items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md;
   }
   .field {
-    @apply flex min-w-0 flex-col gap-1.5 font-cute text-base text-plum;
+    @apply flex min-w-0 flex-col gap-gutter-xs;
   }
+  .field-label {
+    @apply text-label-md text-on-surface-variant;
+  }
+  .field-hint {
+    @apply text-body-sm text-outline;
+  }
+  /* 돌에 새긴 듯 움푹 들어간 입력 칸 */
   .input {
-    @apply w-full min-w-0 rounded-2xl border-2 border-pink-100 bg-pink-50/40 px-4 py-2.5 font-sans text-base text-plum outline-none transition placeholder:text-pink-200 focus:border-pink-300 focus:bg-white focus:ring-4 focus:ring-pink-100;
+    @apply w-full min-w-0 rounded-lg border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-lg text-on-surface outline-none transition-colors duration-120 placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary;
   }
   .navbtn {
-    @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-pink-50 font-cute text-2xl text-pink-400 transition hover:bg-pink-100 active:scale-90;
+    @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-outline-variant bg-surface-container-high text-on-surface-variant transition-colors duration-120 hover:bg-surface-bright hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50;
   }
 }
