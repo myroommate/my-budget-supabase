@@ -1,0 +1,875 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>용의 장부 — 실사풍 판타지 가계부</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F2BE62',
+        'on-primary': '#422C00',
+        'primary-container': '#D4A34A',
+        'on-primary-container': '#271900',
+        'secondary': '#71DBA2',
+        'on-secondary': '#003821',
+        'secondary-container': '#006C44',
+        'on-secondary-container': '#C0FFD7',
+        'tertiary': '#FF8A7B',
+        'on-tertiary': '#690003',
+        'tertiary-container': '#AE2F26',
+        'on-tertiary-container': '#FFEDEA',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0B0F0C',
+        'on-background': '#E0E3DE',
+        'surface': '#101411',
+        'surface-dim': '#0B0F0C',
+        'surface-bright': '#363A37',
+        'surface-container-lowest': '#0B0F0C',
+        'surface-container-low': '#161A17',
+        'surface-container': '#1D211D',
+        'surface-container-high': '#272B28',
+        'surface-container-highest': '#323632',
+        'on-surface': '#E0E3DE',
+        'surface-variant': '#382F22',
+        'on-surface-variant': '#D3C4B2',
+        'outline': '#9B8F7E',
+        'outline-variant': '#4F4537',
+        'inverse-surface': '#E0E3DE',
+        'inverse-on-surface': '#191D1A',
+        'inverse-primary': '#7D5700',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Noto Serif KR"', 'sans-serif'],
+        'headline': ['"Noto Serif KR"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes emberPulse {
+        0%, 100% { box-shadow: 0 0 18px rgba(242, 190, 98, 0.18); }
+        50% { box-shadow: 0 0 28px rgba(242, 190, 98, 0.34); }
+      }
+      .crest-glow {
+        animation: emberPulse 4.5s ease-in-out infinite;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- Full-bleed atmospheric fantasy backdrop with dark scrim for WCAG AA legibility -->
+  <div class="relative min-h-[1024px] w-full overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="fixed inset-0 -z-10 pointer-events-none">
+      <img src="images/image_1.png" alt aria-hidden="true" class="w-full h-full object-cover opacity-70">
+      <div class="absolute inset-0 bg-gradient-to-b from-background/55 via-surface/75 to-background/95"></div>
+    </div>
+
+    <!-- Centered single-column container (max 672px = max-w-2xl) -->
+    <div class="mx-auto w-full max-w-2xl px-page-margin sm:px-gutter-xl py-gutter-xl sm:py-section flex flex-col gap-gutter-xl">
+
+      <!-- 1. HEADER WITH CINEMATIC HERO BANNER -->
+      <header class="relative overflow-hidden rounded-lg border border-outline-variant bg-surface-container shadow-2xl">
+        <div class="relative h-44 sm:h-56 w-full">
+          <img src="images/image_2.png" alt="드래곤의 보물 창고 앞에 펼쳐진 엘프 모험가의 가죽 장부" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/60 to-transparent"></div>
+        </div>
+        <div class="relative -mt-12 px-gutter-lg pb-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+          <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full p-gutter-xs bg-surface-container border-2 border-primary crest-glow shadow-xl">
+            <img src="images/image_3.png" alt="용과 엘프의 문장" class="w-full h-full object-cover rounded-full">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile sm:text-display-lg text-primary tracking-tight text-balance">용의 장부</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              고대 숲과 용의 보물 창고를 지키는 엘프 모험가의 가계부
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <!-- 3. ERROR ALERT (shown on error state or simulated failure) -->
+      <section id="error-alert" role="alert" hidden class="bg-error-container border border-error rounded-md p-gutter-lg flex items-start justify-between gap-gutter-md shadow-lg">
+        <div class="flex items-start gap-gutter-md">
+          <span class="material-symbols-outlined text-error text-headline-md shrink-0 mt-0.5" aria-hidden="true">gpp_bad</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-error-container">
+              인장이 어긋났습니다
+            </h2>
+            <p id="error-alert-message" data-design-text-token="body-md" class="font-body text-body-md text-on-error-container">
+              장부 기록을 저장하거나 불러오는 데 실패했습니다. 잠시 후 다시 시도해 주세요.
+            </p>
+          </div>
+        </div>
+        <button type="button" id="dismiss-error-btn" aria-label="오류 알림 닫기" class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT text-on-error-container hover:bg-surface-container/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error shrink-0">
+          <span class="material-symbols-outlined text-title-md">close</span>
+        </button>
+      </section>
+
+      <!-- 2. INPUT CARD ("오늘의 기록") -->
+      <section aria-labelledby="input-card-title" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg sm:p-gutter-xl shadow-2xl">
+        <header class="flex items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md mb-gutter-lg">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">auto_stories</span>
+            <h2 id="input-card-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">
+              오늘의 기록
+            </h2>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline">
+            수입 · 지출 기입
+          </span>
+        </header>
+
+        <form id="ledger-form" class="flex flex-col gap-gutter-lg" novalidate>
+          <!-- Faction Toggle: Expense vs Income -->
+          <div class="grid grid-cols-2 gap-gutter-sm p-gutter-xs rounded-md bg-surface-container-lowest border border-outline-variant" role="group" aria-label="기록 유형 선택">
+            <button type="button" id="type-expense-btn" aria-pressed="true" class="flex items-center justify-center gap-gutter-xs sm:gap-gutter-sm py-gutter-sm px-gutter-sm sm:px-gutter-md rounded-DEFAULT font-label text-label-md transition-colors duration-state-change ease-state-change bg-tertiary-container text-on-tertiary-container border border-tertiary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_fire_department</span>
+              <span data-design-text-token="label-md" class="whitespace-nowrap">나간 돈 (지출)</span>
+            </button>
+            <button type="button" id="type-income-btn" aria-pressed="false" class="flex items-center justify-center gap-gutter-xs sm:gap-gutter-sm py-gutter-sm px-gutter-sm sm:px-gutter-md rounded-DEFAULT font-label text-label-md transition-colors duration-state-change ease-state-change text-on-surface-variant hover:bg-surface-container-high border border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">toll</span>
+              <span data-design-text-token="label-md" class="whitespace-nowrap">들어온 돈 (수입)</span>
+            </button>
+          </div>
+
+          <!-- Amount & Date Row -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+                금액 (얼마인가요?)
+              </span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="absolute left-gutter-md text-primary font-title text-title-md">₩</span>
+                <input id="amount-input" type="text" inputmode="numeric" placeholder="0" value="18,500" aria-describedby="amount-hint" class="w-full rounded-DEFAULT bg-surface-container-lowest border border-outline-variant pl-gutter-xl pr-gutter-md py-gutter-sm text-title-lg font-title tabular-nums text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </div>
+              <span id="amount-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-outline">
+                최대 ₩100,000,000,000
+              </span>
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+                날짜 (언제인가요?)
+              </span>
+              <input id="date-input" type="date" value="2026-12-23" class="w-full rounded-DEFAULT bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm text-body-lg font-mono text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none [color-scheme:dark]">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-outline">
+                기록할 여정의 날짜
+              </span>
+            </label>
+          </div>
+
+          <!-- Category Grid: 3 cols on mobile, 5 cols on desktop -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+                분류 (어디에 쓰였나요?)
+              </span>
+              <span id="category-count-label" data-design-text-token="label-sm" class="font-label text-label-sm text-outline">
+                지출 9개 분류
+              </span>
+            </div>
+            <div id="category-grid" class="grid grid-cols-3 sm:grid-cols-5 gap-gutter-sm" role="radiogroup" aria-label="분류 선택">
+              <!-- Populated dynamically by script -->
+            </div>
+          </div>
+
+          <!-- Memo Input (200 chars) -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+                여정 메모
+              </span>
+              <span id="memo-counter" data-design-text-token="mono-md" class="font-mono text-mono-md text-outline tabular-nums">
+                0 / 200
+              </span>
+            </div>
+            <textarea id="memo-input" rows="2" maxlength="200" placeholder="예: 고대 숲 여관에서 사냥꾼들과 나눈 훈제 고기와 흑맥주" class="w-full rounded-DEFAULT bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-outline resize-y focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"></textarea>
+          </label>
+
+          <!-- Save Button (Wax seal / rune button) -->
+          <button id="save-entry-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-primary text-on-primary border border-primary-container shadow-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:opacity-50 disabled:cursor-not-allowed">
+            <span id="save-btn-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">history_edu</span>
+            <span id="save-btn-label" data-design-text-token="label-lg" class="font-label text-label-lg">장부에 새기기</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- 4. MONTHLY SUMMARY CARD -->
+      <section aria-labelledby="summary-month-title" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg sm:p-gutter-xl shadow-2xl flex flex-col gap-gutter-lg">
+        <!-- Month Switcher -->
+        <header class="flex items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+          <button type="button" id="prev-month-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="이전 달" class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-surface-container-high text-on-surface-variant border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-surface-bright hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-md">chevron_left</span>
+          </button>
+
+          <h2 id="summary-month-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">
+            2026년 12월
+          </h2>
+
+          <button type="button" id="next-month-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="다음 달" class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-surface-container-high text-on-surface-variant border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-surface-bright hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-md">chevron_right</span>
+          </button>
+        </header>
+
+        <!-- 3 Summary Tiles -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-stretch">
+          <!-- Income Tile -->
+          <div class="bg-surface-container-low border border-outline-variant rounded-md overflow-hidden flex flex-col">
+            <div class="h-20 w-full relative">
+              <img src="images/image_4.png" alt="금화와 에메랄드 보물" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"></div>
+            </div>
+            <div class="p-gutter-md pt-gutter-xs flex flex-col justify-between gap-gutter-xs flex-1">
+              <div class="flex items-center gap-gutter-xs text-secondary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">toll</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">들어온 돈</span>
+              </div>
+              <p id="summary-income" data-design-text-token="title-lg" class="font-title text-title-lg text-secondary tabular-nums break-all">
+                +₩4,250,000
+              </p>
+            </div>
+          </div>
+
+          <!-- Expense Tile -->
+          <div class="bg-surface-container-low border border-outline-variant rounded-md overflow-hidden flex flex-col">
+            <div class="h-20 w-full relative">
+              <img src="images/image_5.png" alt="용의 불꽃과 청동 주화" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"></div>
+            </div>
+            <div class="p-gutter-md pt-gutter-xs flex flex-col justify-between gap-gutter-xs flex-1">
+              <div class="flex items-center gap-gutter-xs text-tertiary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_fire_department</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">나간 돈</span>
+              </div>
+              <p id="summary-expense" data-design-text-token="title-lg" class="font-title text-title-lg text-tertiary tabular-nums break-all">
+                -₩1,680,000
+              </p>
+            </div>
+          </div>
+
+          <!-- Balance Tile (changes style & copy when negative) -->
+          <div id="balance-tile" class="bg-surface-container-low border border-outline-variant rounded-md overflow-hidden flex flex-col">
+            <div class="h-20 w-full relative">
+              <img src="images/image_6.png" alt="호박색 용의 보석" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"></div>
+            </div>
+            <div class="p-gutter-md pt-gutter-xs flex flex-col justify-between gap-gutter-xs flex-1">
+              <div id="balance-label-row" class="flex items-center gap-gutter-xs text-primary">
+                <span id="balance-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">diamond</span>
+                <span id="balance-label" data-design-text-token="label-md" class="font-label text-label-md">남은 금화</span>
+              </div>
+              <p id="summary-balance" data-design-text-token="title-lg" class="font-title text-title-lg text-primary tabular-nums break-all">
+                ₩2,570,000
+              </p>
+              <p id="deficit-warning-copy" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-error">
+                금고가 비어갑니다 — 지출이 수입을 넘어섰습니다
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Expense Bar Chart -->
+        <div class="flex flex-col gap-gutter-md pt-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+              분류별 모험 경비
+            </h3>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline">
+              금액 · 비율
+            </span>
+          </div>
+          <div id="category-chart" class="flex flex-col gap-gutter-md">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. RECORD LIST CARD -->
+      <section aria-labelledby="records-title" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg sm:p-gutter-xl shadow-2xl flex flex-col gap-gutter-lg">
+        <header class="flex items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">receipt_long</span>
+            <h2 id="records-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">
+              여정 기록 목록
+            </h2>
+          </div>
+          <span id="records-count-badge" data-design-text-token="label-md" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-highest border border-outline-variant font-label text-label-md text-on-surface-variant tabular-nums">
+            총 6건
+          </span>
+        </header>
+
+        <!-- Loading State -->
+        <div id="records-loading" hidden class="flex flex-col items-center text-center gap-gutter-md py-gutter-xl">
+          <img src="images/image_7.png" alt="고대 두루마리를 펼치는 중" class="w-48 h-36 object-cover rounded-md border border-outline-variant shadow-md">
+          <p data-design-text-token="title-md" class="font-headline text-title-md text-primary">
+            고대 두루마리를 펼치는 중...
+          </p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            보물 창고의 기록을 불러오고 있습니다.
+          </p>
+        </div>
+
+        <!-- Empty State -->
+        <div id="records-empty" hidden class="flex flex-col items-center text-center gap-gutter-md py-gutter-xl">
+          <img src="images/image_8.png" alt="비어 있는 보물 상자" class="w-48 h-36 object-cover rounded-md border border-outline-variant shadow-md">
+          <p data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">
+            아직 이번 달에 기록된 여정이 없습니다
+          </p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            위 장부에 첫 금화의 흐름을 새겨 보물 창고를 채워보세요.
+          </p>
+        </div>
+
+        <!-- Grouped Record Rows -->
+        <div id="records-list" class="flex flex-col gap-gutter-lg">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- Interactive State Preview Bar (for inspecting all requested states on canvas) -->
+      <aside aria-label="장부 상태 미리보기" class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline">
+            장부 상태 미리보기 (디자이너 확인용)
+          </span>
+        </div>
+        <div class="flex flex-wrap gap-gutter-xs">
+          <button type="button" data-preview-state="default" class="preview-state-btn px-gutter-md py-gutter-xs rounded-DEFAULT bg-primary text-on-primary font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            기본 (12월)
+          </button>
+          <button type="button" data-preview-state="deficit" class="preview-state-btn px-gutter-md py-gutter-xs rounded-DEFAULT bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            남은 돈 마이너스
+          </button>
+          <button type="button" data-preview-state="empty" class="preview-state-btn px-gutter-md py-gutter-xs rounded-DEFAULT bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            기록 없음
+          </button>
+          <button type="button" data-preview-state="loading" class="preview-state-btn px-gutter-md py-gutter-xs rounded-DEFAULT bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            불러오는 중
+          </button>
+          <button type="button" data-preview-state="error" class="preview-state-btn px-gutter-md py-gutter-xs rounded-DEFAULT bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            오류 알림
+          </button>
+          <button type="button" data-preview-state="saving" class="preview-state-btn px-gutter-md py-gutter-xs rounded-DEFAULT bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            저장 중 (비활성)
+          </button>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRMATION MODAL (<dialog> from Component Kit) -->
+  <dialog id="delete-modal" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="modal-alert-01-title" aria-describedby="modal-alert-01-body" class="bg-surface-container text-on-surface border border-outline-variant rounded-lg p-gutter-xl max-w-sm w-full shadow-2xl backdrop:bg-scrim/80 m-auto">
+    <header class="mb-gutter-md flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined text-error text-headline-md" aria-hidden="true">warning</span>
+      <h2 id="modal-alert-01-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+        기록을 파기할까요?
+      </h2>
+    </header>
+
+    <div id="modal-alert-01-body" class="mb-gutter-xl">
+      <p id="delete-modal-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+        선택한 장부 기록을 지우면 되돌릴 수 없습니다. 정말로 파기하시겠습니까?
+      </p>
+    </div>
+
+    <footer class="flex justify-end gap-gutter-sm">
+      <button type="button" id="cancel-delete-btn" class="px-gutter-lg py-gutter-sm rounded-DEFAULT bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">돌아가기</span>
+      </button>
+      <button type="button" id="confirm-delete-btn" class="px-gutter-lg py-gutter-sm rounded-DEFAULT bg-error-container text-on-error-container border border-error hover:bg-tertiary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">기록 파기</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <script>
+    (function () {
+      const CATEGORIES = {
+        expense: [
+          { id: 'food', name: '식비', icon: 'lunch_dining' },
+          { id: 'cafe', name: '카페·간식', icon: 'local_cafe' },
+          { id: 'transport', name: '교통', icon: 'directions_run' },
+          { id: 'housing', name: '주거·통신', icon: 'cottage' },
+          { id: 'shopping', name: '쇼핑', icon: 'shopping_bag' },
+          { id: 'medical', name: '의료', icon: 'science' },
+          { id: 'culture', name: '문화·여가', icon: 'theater_comedy' },
+          { id: 'education', name: '교육', icon: 'menu_book' },
+          { id: 'etc_exp', name: '기타', icon: 'explore' }
+        ],
+        income: [
+          { id: 'salary', name: '월급', icon: 'payments' },
+          { id: 'allowance', name: '용돈', icon: 'volunteer_activism' },
+          { id: 'side', name: '부수입', icon: 'military_tech' },
+          { id: 'interest', name: '이자·배당', icon: 'savings' },
+          { id: 'etc_inc', name: '기타', icon: 'diamond' }
+        ]
+      };
+
+      const INITIAL_ENTRIES = [
+        { id: 1, type: 'expense', amount: 42000, date: '2026-12-23', categoryId: 'food', memo: '은빛 숲 여관 저녁 식사 및 모험가 보급 식량' },
+        { id: 2, type: 'expense', amount: 18500, date: '2026-12-23', categoryId: 'cafe', memo: '엘프 약초차와 벌꿀 비스킷' },
+        { id: 3, type: 'expense', amount: 120000, date: '2026-12-21', categoryId: 'shopping', memo: '방한용 늑대 모피 망토 수선' },
+        { id: 4, type: 'income', amount: 3800000, date: '2026-12-20', categoryId: 'salary', memo: '모험가 길드 12월 정기 보수' },
+        { id: 5, type: 'expense', amount: 650000, date: '2026-12-18', categoryId: 'housing', memo: '성채 탑 월세 및 전서구 통신비' },
+        { id: 6, type: 'income', amount: 450000, date: '2026-12-15', categoryId: 'side', memo: '고대 유적 지도 해독 의뢰 사례금' },
+        { id: 7, type: 'expense', amount: 85000, date: '2026-12-12', categoryId: 'medical', memo: '상급 치유 물약 3병 구매' },
+        { id: 8, type: 'expense', amount: 240000, date: '2026-12-08', categoryId: 'education', memo: '용언 해독 고대 마법서 필사본' },
+        { id: 9, type: 'expense', amount: 524500, date: '2026-12-04', categoryId: 'transport', memo: '북부 산맥 그리핀 전세 비행' }
+      ];
+
+      let state = {
+        currentType: 'expense',
+        selectedCategoryId: 'food',
+        year: 2026,
+        month: 12,
+        entries: INITIAL_ENTRIES.slice(),
+        previewMode: 'default',
+        pendingDeleteId: null
+      };
+
+      const el = {
+        typeExpenseBtn: document.getElementById('type-expense-btn'),
+        typeIncomeBtn: document.getElementById('type-income-btn'),
+        categoryGrid: document.getElementById('category-grid'),
+        categoryCountLabel: document.getElementById('category-count-label'),
+        amountInput: document.getElementById('amount-input'),
+        dateInput: document.getElementById('date-input'),
+        memoInput: document.getElementById('memo-input'),
+        memoCounter: document.getElementById('memo-counter'),
+        saveBtn: document.getElementById('save-entry-btn'),
+        saveBtnLabel: document.getElementById('save-btn-label'),
+        ledgerForm: document.getElementById('ledger-form'),
+        errorAlert: document.getElementById('error-alert'),
+        dismissErrorBtn: document.getElementById('dismiss-error-btn'),
+        summaryMonthTitle: document.getElementById('summary-month-title'),
+        summaryIncome: document.getElementById('summary-income'),
+        summaryExpense: document.getElementById('summary-expense'),
+        summaryBalance: document.getElementById('summary-balance'),
+        balanceTile: document.getElementById('balance-tile'),
+        balanceLabelRow: document.getElementById('balance-label-row'),
+        balanceIcon: document.getElementById('balance-icon'),
+        balanceLabel: document.getElementById('balance-label'),
+        deficitWarningCopy: document.getElementById('deficit-warning-copy'),
+        categoryChart: document.getElementById('category-chart'),
+        recordsCountBadge: document.getElementById('records-count-badge'),
+        recordsLoading: document.getElementById('records-loading'),
+        recordsEmpty: document.getElementById('records-empty'),
+        recordsList: document.getElementById('records-list'),
+        prevMonthBtn: document.getElementById('prev-month-btn'),
+        nextMonthBtn: document.getElementById('next-month-btn'),
+        deleteModal: document.getElementById('delete-modal'),
+        cancelDeleteBtn: document.getElementById('cancel-delete-btn'),
+        confirmDeleteBtn: document.getElementById('confirm-delete-btn')
+      };
+
+      function formatKRW(num) {
+        return '₩' + Math.abs(num).toLocaleString('ko-KR');
+      }
+
+      function formatDateGroup(dateStr) {
+        const parts = dateStr.split('-');
+        const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        const days = ['일', '월', '화', '수', '목', '금', '토'];
+        return Number(parts[1]) + '월 ' + Number(parts[2]) + '일 (' + days[d.getDay()] + ')';
+      }
+
+      function findCategory(type, id) {
+        return CATEGORIES[type].find(c => c.id === id) || CATEGORIES[type][0];
+      }
+
+      function renderTypeToggle() {
+        const isExp = state.currentType === 'expense';
+        el.typeExpenseBtn.setAttribute('aria-pressed', String(isExp));
+        el.typeIncomeBtn.setAttribute('aria-pressed', String(!isExp));
+
+        if (isExp) {
+          el.typeExpenseBtn.className = 'flex items-center justify-center gap-gutter-xs sm:gap-gutter-sm py-gutter-sm px-gutter-sm sm:px-gutter-md rounded-DEFAULT font-label text-label-md transition-colors duration-state-change ease-state-change bg-tertiary-container text-on-tertiary-container border border-tertiary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          el.typeIncomeBtn.className = 'flex items-center justify-center gap-gutter-xs sm:gap-gutter-sm py-gutter-sm px-gutter-sm sm:px-gutter-md rounded-DEFAULT font-label text-label-md transition-colors duration-state-change ease-state-change text-on-surface-variant hover:bg-surface-container-high border border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+        } else {
+          el.typeIncomeBtn.className = 'flex items-center justify-center gap-gutter-xs sm:gap-gutter-sm py-gutter-sm px-gutter-sm sm:px-gutter-md rounded-DEFAULT font-label text-label-md transition-colors duration-state-change ease-state-change bg-secondary-container text-on-secondary-container border border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          el.typeExpenseBtn.className = 'flex items-center justify-center gap-gutter-xs sm:gap-gutter-sm py-gutter-sm px-gutter-sm sm:px-gutter-md rounded-DEFAULT font-label text-label-md transition-colors duration-state-change ease-state-change text-on-surface-variant hover:bg-surface-container-high border border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+        }
+      }
+
+      function renderCategories() {
+        const list = CATEGORIES[state.currentType];
+        el.categoryCountLabel.textContent = state.currentType === 'expense' ? '지출 9개 분류' : '수입 5개 분류';
+        el.categoryGrid.innerHTML = '';
+
+        list.forEach(cat => {
+          const isSelected = cat.id === state.selectedCategoryId;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'radio');
+          btn.setAttribute('aria-checked', String(isSelected));
+          btn.className = isSelected
+            ? 'flex flex-col items-center justify-center gap-gutter-xs p-gutter-sm rounded-md bg-surface-variant border border-primary text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'
+            : 'flex flex-col items-center justify-center gap-gutter-xs p-gutter-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:border-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+
+          btn.innerHTML =
+            '<span class="material-symbols-outlined text-title-lg" aria-hidden="true">' + cat.icon + '</span>' +
+            '<span data-design-text-token="label-sm" class="font-label text-label-sm break-keep text-center">' + cat.name + '</span>';
+
+          btn.addEventListener('click', function () {
+            state.selectedCategoryId = cat.id;
+            renderCategories();
+          });
+          el.categoryGrid.appendChild(btn);
+        });
+      }
+
+      function getVisibleEntries() {
+        if (state.previewMode === 'empty') return [];
+        const ymPrefix = state.year + '-' + String(state.month).padStart(2, '0');
+        return state.entries.filter(e => e.date.startsWith(ymPrefix));
+      }
+
+      function renderSummaryAndRecords() {
+        el.summaryMonthTitle.textContent = state.year + '년 ' + state.month + '월';
+
+        const isLoading = state.previewMode === 'loading';
+        const visible = getVisibleEntries();
+
+        let totalIncome = 0;
+        let totalExpense = 0;
+        visible.forEach(e => {
+          if (e.type === 'income') totalIncome += e.amount;
+          else totalExpense += e.amount;
+        });
+
+        if (state.previewMode === 'deficit') {
+          totalIncome = 1200000;
+          totalExpense = 1850000;
+        }
+
+        const balance = totalIncome - totalExpense;
+        el.summaryIncome.textContent = '+' + formatKRW(totalIncome);
+        el.summaryExpense.textContent = '-' + formatKRW(totalExpense);
+
+        if (balance < 0) {
+          el.summaryBalance.textContent = '-' + formatKRW(balance);
+          el.balanceTile.className = 'bg-error-container border border-error rounded-md overflow-hidden flex flex-col';
+          el.balanceLabelRow.className = 'flex items-center gap-gutter-xs text-error';
+          el.balanceIcon.textContent = 'warning';
+          el.balanceLabel.textContent = '적자 경보';
+          el.summaryBalance.className = 'font-title text-title-lg text-on-error-container tabular-nums break-all';
+          el.deficitWarningCopy.hidden = false;
+        } else {
+          el.summaryBalance.textContent = formatKRW(balance);
+          el.balanceTile.className = 'bg-surface-container-low border border-outline-variant rounded-md overflow-hidden flex flex-col';
+          el.balanceLabelRow.className = 'flex items-center gap-gutter-xs text-primary';
+          el.balanceIcon.textContent = 'diamond';
+          el.balanceLabel.textContent = '남은 금화';
+          el.summaryBalance.className = 'font-title text-title-lg text-primary tabular-nums break-all';
+          el.deficitWarningCopy.hidden = true;
+        }
+
+        // Category Expense Chart
+        el.categoryChart.innerHTML = '';
+        const expenseByCat = {};
+        visible.filter(e => e.type === 'expense').forEach(e => {
+          expenseByCat[e.categoryId] = (expenseByCat[e.categoryId] || 0) + e.amount;
+        });
+        const chartItems = Object.keys(expenseByCat)
+          .map(catId => ({ cat: findCategory('expense', catId), amount: expenseByCat[catId] }))
+          .sort((a, b) => b.amount - a.amount);
+
+        if (chartItems.length === 0 || isLoading) {
+          const p = document.createElement('p');
+          p.className = 'font-body text-body-sm text-outline';
+          p.textContent = isLoading ? '집계 두루마리를 계산하는 중...' : '표시할 지출 내역이 없습니다.';
+          el.categoryChart.appendChild(p);
+        } else {
+          const sumExp = chartItems.reduce((acc, item) => acc + item.amount, 0) || 1;
+          chartItems.forEach(item => {
+            const pct = Math.round((item.amount / sumExp) * 100);
+            const row = document.createElement('div');
+            row.className = 'flex flex-col gap-gutter-xs';
+            row.innerHTML =
+              '<div class="flex items-center justify-between gap-gutter-sm">' +
+                '<div class="flex items-center gap-gutter-xs min-w-0">' +
+                  '<span class="material-symbols-outlined text-body-lg text-primary shrink-0" aria-hidden="true">' + item.cat.icon + '</span>' +
+                  '<span data-design-text-token="body-md" class="font-body text-body-md text-on-surface truncate">' + item.cat.name + '</span>' +
+                '</div>' +
+                '<div class="flex items-center gap-gutter-sm shrink-0 tabular-nums">' +
+                  '<span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">' + formatKRW(item.amount) + '</span>' +
+                  '<span data-design-text-token="mono-md" class="font-mono text-mono-md text-outline w-10 text-right">' + pct + '%</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="w-full h-2.5 rounded-full bg-surface-container-lowest border border-outline-variant overflow-hidden">' +
+                '<div class="h-full rounded-full bg-tertiary-container" style="width: ' + pct + '%"></div>' +
+              '</div>';
+            el.categoryChart.appendChild(row);
+          });
+        }
+
+        // Record List States
+        el.recordsCountBadge.textContent = '총 ' + (isLoading ? 0 : visible.length) + '건';
+        el.recordsLoading.hidden = !isLoading;
+        el.recordsEmpty.hidden = isLoading || visible.length > 0;
+        el.recordsList.hidden = isLoading || visible.length === 0;
+
+        if (!isLoading && visible.length > 0) {
+          el.recordsList.innerHTML = '';
+          const grouped = {};
+          visible.slice().sort((a, b) => b.date.localeCompare(a.date)).forEach(entry => {
+            if (!grouped[entry.date]) grouped[entry.date] = [];
+            grouped[entry.date].push(entry);
+          });
+
+          Object.keys(grouped).forEach(dateKey => {
+            const groupDiv = document.createElement('div');
+            groupDiv.className = 'flex flex-col gap-gutter-sm';
+
+            const ribbon = document.createElement('div');
+            ribbon.className = 'flex items-center gap-gutter-sm';
+            ribbon.innerHTML =
+              '<span data-design-text-token="label-md" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-sm bg-surface-variant border border-outline-variant font-label text-label-md text-primary">' +
+                formatDateGroup(dateKey) +
+              '</span>' +
+              '<div class="flex-1 h-px bg-outline-variant"></div>';
+            groupDiv.appendChild(ribbon);
+
+            grouped[dateKey].forEach(entry => {
+              const cat = findCategory(entry.type, entry.categoryId);
+              const isInc = entry.type === 'income';
+              const row = document.createElement('div');
+              row.className = 'flex items-start justify-between gap-gutter-md p-gutter-md rounded-md bg-surface-container-low border border-outline-variant hover:border-outline transition-colors duration-state-change ease-state-change';
+
+              row.innerHTML =
+                '<div class="flex items-start gap-gutter-md min-w-0 flex-1">' +
+                  '<div class="w-10 h-10 rounded-DEFAULT bg-surface-container-high border border-outline-variant flex items-center justify-center shrink-0 ' + (isInc ? 'text-secondary' : 'text-primary') + '">' +
+                    '<span class="material-symbols-outlined text-title-lg" aria-hidden="true">' + cat.icon + '</span>' +
+                  '</div>' +
+                  '<div class="flex flex-col gap-gutter-xs min-w-0 flex-1">' +
+                    '<span data-design-text-token="title-md" class="font-title text-title-md text-on-surface break-words">' + cat.name + '</span>' +
+                    '<p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant break-words text-balance">' + (entry.memo || '메모 없음') + '</p>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="flex items-center gap-gutter-sm shrink-0">' +
+                  '<span data-design-text-token="title-md" class="font-title text-title-md tabular-nums ' + (isInc ? 'text-secondary' : 'text-tertiary') + '">' +
+                    (isInc ? '+' : '-') + formatKRW(entry.amount) +
+                  '</span>' +
+                  '<button type="button" aria-label="기록 삭제" class="delete-row-btn inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT text-outline hover:text-error hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error">' +
+                    '<span class="material-symbols-outlined text-title-md">delete_outline</span>' +
+                  '</button>' +
+                '</div>';
+
+              row.querySelector('.delete-row-btn').addEventListener('click', function () {
+                state.pendingDeleteId = entry.id;
+                el.deleteModal.showModal();
+              });
+              groupDiv.appendChild(row);
+            });
+
+            el.recordsList.appendChild(groupDiv);
+          });
+        }
+      }
+
+      // Event bindings
+      el.typeExpenseBtn.addEventListener('click', function () {
+        state.currentType = 'expense';
+        state.selectedCategoryId = CATEGORIES.expense[0].id;
+        renderTypeToggle();
+        renderCategories();
+      });
+
+      el.typeIncomeBtn.addEventListener('click', function () {
+        state.currentType = 'income';
+        state.selectedCategoryId = CATEGORIES.income[0].id;
+        renderTypeToggle();
+        renderCategories();
+      });
+
+      el.amountInput.addEventListener('input', function (e) {
+        const digits = e.target.value.replace(/[^0-9]/g, '');
+        if (!digits) {
+          e.target.value = '';
+          return;
+        }
+        const num = Math.min(Number(digits), 100000000000);
+        e.target.value = num.toLocaleString('ko-KR');
+      });
+
+      el.memoInput.addEventListener('input', function (e) {
+        el.memoCounter.textContent = e.target.value.length + ' / 200';
+      });
+
+      el.ledgerForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const rawAmount = Number(el.amountInput.value.replace(/[^0-9]/g, ''));
+        if (!rawAmount || rawAmount <= 0) {
+          el.amountInput.focus();
+          return;
+        }
+        el.saveBtn.disabled = true;
+        el.saveBtnLabel.textContent = '인장 찍는 중...';
+
+        setTimeout(function () {
+          state.entries.unshift({
+            id: Date.now(),
+            type: state.currentType,
+            amount: rawAmount,
+            date: el.dateInput.value || '2026-12-23',
+            categoryId: state.selectedCategoryId,
+            memo: el.memoInput.value.trim()
+          });
+          el.amountInput.value = '';
+          el.memoInput.value = '';
+          el.memoCounter.textContent = '0 / 200';
+          el.saveBtn.disabled = false;
+          el.saveBtnLabel.textContent = '장부에 새기기';
+          state.previewMode = 'default';
+          renderSummaryAndRecords();
+        }, 450);
+      });
+
+      el.prevMonthBtn.addEventListener('click', function () {
+        if (state.month === 1) { state.year -= 1; state.month = 12; }
+        else { state.month -= 1; }
+        state.previewMode = 'default';
+        renderSummaryAndRecords();
+      });
+
+      el.nextMonthBtn.addEventListener('click', function () {
+        if (state.month === 12) { state.year += 1; state.month = 1; }
+        else { state.month += 1; }
+        state.previewMode = 'default';
+        renderSummaryAndRecords();
+      });
+
+      el.dismissErrorBtn.addEventListener('click', function () {
+        el.errorAlert.hidden = true;
+      });
+
+      el.cancelDeleteBtn.addEventListener('click', function () {
+        state.pendingDeleteId = null;
+        el.deleteModal.close();
+      });
+
+      el.confirmDeleteBtn.addEventListener('click', function () {
+        if (state.pendingDeleteId !== null) {
+          state.entries = state.entries.filter(item => item.id !== state.pendingDeleteId);
+          state.pendingDeleteId = null;
+        }
+        el.deleteModal.close();
+        renderSummaryAndRecords();
+      });
+
+      // State Preview Switcher
+      document.querySelectorAll('.preview-state-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const mode = btn.getAttribute('data-preview-state');
+          state.previewMode = mode;
+
+          document.querySelectorAll('.preview-state-btn').forEach(b => {
+            b.className = 'preview-state-btn px-gutter-md py-gutter-xs rounded-DEFAULT bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          });
+          btn.className = 'preview-state-btn px-gutter-md py-gutter-xs rounded-DEFAULT bg-primary text-on-primary font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+
+          el.errorAlert.hidden = mode !== 'error';
+          if (mode === 'saving') {
+            el.saveBtn.disabled = true;
+            el.saveBtnLabel.textContent = '인장 찍는 중...';
+          } else {
+            el.saveBtn.disabled = false;
+            el.saveBtnLabel.textContent = '장부에 새기기';
+          }
+
+          renderSummaryAndRecords();
+        });
+      });
+
+      // Initial render
+      renderTypeToggle();
+      renderCategories();
+      renderSummaryAndRecords();
+    })();
+  </script>
+
+
+</body></html>

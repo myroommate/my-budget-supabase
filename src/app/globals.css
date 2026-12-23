@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* 아기자기한 파스텔 테마 (밝은 화면 전용) */
+:root {
+  --background: #fff6fa;
+  --foreground: #4a3b52;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-plum: #5b4766;
+  --color-plum-soft: #9a86a4;
+  --font-cute: var(--font-jua), "Malgun Gothic", system-ui, sans-serif;
+  --font-paper: var(--font-paperlogy), "Malgun Gothic", system-ui, sans-serif;
+
+  --animate-wiggle: wiggle 2.8s ease-in-out infinite;
+  @keyframes wiggle {
+    0%, 70%, 100% { transform: rotate(0deg); }
+    76% { transform: rotate(-10deg); }
+    82% { transform: rotate(9deg); }
+    88% { transform: rotate(-5deg); }
+    94% { transform: rotate(3deg); }
+  }
+}
+
+body {
+  background-color: var(--background);
+  /* 분홍·하늘 물방울 무늬 */
+  background-image:
+    radial-gradient(#ffd3e4 1.6px, transparent 1.6px),
+    radial-gradient(#d4ebff 1.6px, transparent 1.6px);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+  color: var(--foreground);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+@layer components {
+  .card {
+    @apply rounded-[28px] bg-white/95 p-5 ring-2 ring-pink-100 shadow-[0_6px_0_#f8d7e5] sm:p-6;
+  }
+  .field {
+    @apply flex min-w-0 flex-col gap-1.5 font-cute text-base text-plum;
+  }
+  .input {
+    @apply w-full min-w-0 rounded-2xl border-2 border-pink-100 bg-pink-50/40 px-4 py-2.5 font-sans text-base text-plum outline-none transition placeholder:text-pink-200 focus:border-pink-300 focus:bg-white focus:ring-4 focus:ring-pink-100;
+  }
+  .navbtn {
+    @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-pink-50 font-cute text-2xl text-pink-400 transition hover:bg-pink-100 active:scale-90;
+  }
+}
