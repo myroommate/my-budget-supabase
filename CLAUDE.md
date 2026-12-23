@@ -25,7 +25,8 @@ npm run lint    # ESLint (eslint-config-next core-web-vitals + typescript)
 - Tailwind CSS v4는 PostCSS가 아니라 `@tailwindcss/turbopack` 로더로 처리한다 (`next.config.ts`의 `turbopack.rules`). 커스텀 색·글꼴·애니메이션은 `src/app/globals.css`의 `@theme inline`에, 재사용 클래스(`.card`, `.card-head`, `.field`, `.input`, `.navbtn` 등)는 `@layer components`에 정의한다.
 - Tailwind가 클래스를 찾을 수 있도록 동적 클래스는 완성된 문자열로 쓴다 (예: `budget.tsx`의 수입/지출 버튼 스타일).
 - 이 폴더에 별도 Git 저장소가 있다 (`main` = 파스텔 '꿀꿀 가계부', `dragon` = 시안 '용의 장부'). 바깥 홈 폴더(`C:/Users/student`)에도 저장소가 있으니 이 폴더 밖에서 git 명령을 쓰지 않는다.
-- 디자인 토큰의 출처는 `design/dragon_s_ledger_design_system.md`이고, 시안 원본은 `design/dragon_s_ledger/`에 있다. 화면 이미지는 `public/dragon/`에 WebP로 줄여 두었다.
+- 디자인 토큰의 출처는 `design/dragon_s_ledger_design_system.md`이고, 시안 원본은 `design/dragon_s_ledger/`에 있다. 화면 이미지는 `src/app/assets/dragon/`에 WebP로 줄여 두고 정적 import로 쓴다 (GitHub Pages 하위 경로가 자동으로 붙도록, `/...` 문자열 경로를 쓰지 않는다).
+- **GitHub Pages 배포**: `dragon` 브랜치에 push하면 `.github/workflows/pages.yml`이 `GITHUB_PAGES=true`로 정적 빌드(`out/`)해 https://myroommate.github.io/my-budget-supabase/ 에 올린다. 이 모드에서는 `next.config.ts`가 `output: "export"`, `basePath`를 켜고 Cache Components는 끈다(정적 내보내기 미지원). 서버 전용 기능(Route Handler, Server Action, 쿠키 등)을 쓰면 Pages 빌드가 깨진다. 로컬 확인: `GITHUB_PAGES=true npm run build`.
 
 ## 구조
 

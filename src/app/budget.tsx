@@ -1,8 +1,17 @@
 "use client";
 
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabase, type Transaction, type TxType } from "@/lib/supabase";
+// 이미지는 정적 import로 불러와야 GitHub Pages의 하위 경로(basePath)가 자동으로 붙는다.
+import backdropImg from "./assets/dragon/backdrop.webp";
+import crestImg from "./assets/dragon/crest.webp";
+import heroImg from "./assets/dragon/hero.webp";
+import stateEmptyImg from "./assets/dragon/state-empty.webp";
+import stateLoadingImg from "./assets/dragon/state-loading.webp";
+import tileBalanceImg from "./assets/dragon/tile-balance.webp";
+import tileExpenseImg from "./assets/dragon/tile-expense.webp";
+import tileIncomeImg from "./assets/dragon/tile-income.webp";
 
 const CATEGORIES: Record<TxType, string[]> = {
   income: ["월급", "용돈", "부수입", "이자·배당", "기타"],
@@ -217,7 +226,7 @@ export default function Budget() {
     <>
       {/* 화면 전체를 덮는 판타지 배경 + 글자 대비를 위한 어두운 막 */}
       <div className="pointer-events-none fixed inset-0 -z-10" aria-hidden>
-        <Image src="/dragon/backdrop.webp" alt="" fill sizes="100vw" className="object-cover opacity-70" />
+        <Image src={backdropImg} alt="" fill sizes="100vw" className="object-cover opacity-70" />
         <div className="absolute inset-0 bg-gradient-to-b from-background/55 via-surface/75 to-background/95" />
       </div>
 
@@ -226,7 +235,7 @@ export default function Budget() {
         <header className="relative overflow-hidden rounded-2xl border border-outline-variant bg-surface-container shadow-2xl">
           <div className="relative h-44 w-full sm:h-56">
             <Image
-              src="/dragon/hero.webp"
+              src={heroImg}
               alt="드래곤의 보물 창고 앞에 펼쳐진 엘프 모험가의 가죽 장부"
               fill
               sizes="(min-width: 672px) 672px, 100vw"
@@ -238,7 +247,7 @@ export default function Budget() {
           <div className="relative -mt-12 flex flex-col items-center gap-gutter-md px-gutter-lg pb-gutter-xl text-center">
             <div className="relative h-20 w-20 rounded-full border-2 border-primary bg-surface-container p-gutter-xs shadow-xl motion-safe:animate-ember sm:h-24 sm:w-24">
               <Image
-                src="/dragon/crest.webp"
+                src={crestImg}
                 alt="용과 엘프의 문장"
                 width={96}
                 height={96}
@@ -447,7 +456,7 @@ export default function Budget() {
 
           <div className="grid grid-cols-1 items-stretch gap-gutter-md sm:grid-cols-3">
             <Stat
-              image="/dragon/tile-income.webp"
+              image={tileIncomeImg}
               imageAlt="금화와 에메랄드 보물"
               icon="toll"
               label="들어온 돈"
@@ -455,7 +464,7 @@ export default function Budget() {
               tone="text-secondary"
             />
             <Stat
-              image="/dragon/tile-expense.webp"
+              image={tileExpenseImg}
               imageAlt="용의 불꽃과 청동 주화"
               icon="local_fire_department"
               label="나간 돈"
@@ -463,7 +472,7 @@ export default function Budget() {
               tone="text-tertiary"
             />
             <Stat
-              image="/dragon/tile-balance.webp"
+              image={tileBalanceImg}
               imageAlt="호박색 용의 보석"
               icon={deficit ? "warning" : "diamond"}
               label={deficit ? "적자 경보" : "남은 금화"}
@@ -525,7 +534,7 @@ export default function Budget() {
 
           {loading ? (
             <StateNote
-              image="/dragon/state-loading.webp"
+              image={stateLoadingImg}
               imageAlt="고대 두루마리를 펼치는 중"
               title="고대 두루마리를 펼치는 중..."
               body="보물 창고의 기록을 불러오고 있습니다."
@@ -533,7 +542,7 @@ export default function Budget() {
             />
           ) : items.length === 0 ? (
             <StateNote
-              image="/dragon/state-empty.webp"
+              image={stateEmptyImg}
               imageAlt="비어 있는 보물 상자"
               title="아직 이번 달에 기록된 여정이 없습니다"
               body="위 장부에 첫 금화의 흐름을 새겨 보물 창고를 채워보세요."
@@ -650,7 +659,7 @@ function Stat({
   tile,
   note,
 }: {
-  image: string;
+  image: StaticImageData;
   imageAlt: string;
   icon: string;
   label: string;
@@ -693,7 +702,7 @@ function StateNote({
   body,
   titleTone,
 }: {
-  image: string;
+  image: StaticImageData;
   imageAlt: string;
   title: string;
   body: string;
